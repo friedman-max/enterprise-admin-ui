@@ -19,7 +19,6 @@ The data is in the benchmark repository, and `docs/results.md` has the details.
 
 ### Changed
 - Printable documents: totals and line columns fit the document type (quantity, packages and gross weight on a delivery note, not only tax and amount due), and a document signed on paper ends with one signature box per party with the role, signature space, printed name and date.
-
 - `audit.js` reports `VERSION` 0.7.1. Its 25 rules are unchanged.
 
 ### Docs
