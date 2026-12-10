@@ -141,11 +141,17 @@ gh skill install vietIT2002/enterprise-admin-ui enterprise-admin-ui
 
 Kiro: import từ GitHub bằng URL của thư mục skill `https://github.com/vietIT2002/enterprise-admin-ui/tree/main/skills/enterprise-admin-ui`.
 
-Chưa được kiểm thử trọn vẹn từ đầu đến cuối (các manifest được viết theo định dạng đã công bố):
+Plugin marketplace của Codex (đã kiểm thử với Codex CLI 0.175):
+
+```bash
+codex plugin marketplace add vietIT2002/enterprise-admin-ui
+codex plugin add enterprise-admin-ui@enterprise-admin-ui
+```
+
+Chưa được kiểm thử trọn vẹn từ đầu đến cuối (manifest được viết theo định dạng đã công bố):
 
 ```bash
 agy plugin install https://github.com/vietIT2002/enterprise-admin-ui
-codex plugin marketplace add vietIT2002/enterprise-admin-ui
 ```
 
 </details>
@@ -187,7 +193,14 @@ Ví dụ:
 - **Dựng màn hình:** nêu tên màn hình và dữ liệu của nó. Với dự án có nhiều màn hình, skill tạo `DESIGN.md` trước, từ câu trả lời của bạn hoặc từ code, và các màn hình sau đều theo file này.
 - **Toàn bộ app:** yêu cầu áp dụng skill cho toàn bộ app, hoặc thiết kế lại cả app. Skill ghi các quyết định vào `DESIGN.md`, chuyển mọi màn hình sang dùng chung một bộ phân trang, thanh bộ lọc và header trang, và thay các giá trị mang dấu hiệu template trong theme của dự án (sidebar tối, gradient, bóng đổ trên card) nhưng vẫn giữ màu thương hiệu. Câu trả lời liệt kê những gì đã thay.
 - **Review:** yêu cầu "review" hoặc "audit". Skill liệt kê các vấn đề theo dạng `path:line — rule — fix`, nhóm theo cấp (`data`, `states`, `a11y`, `layout`, `tells`), và chỉ sửa code khi bạn yêu cầu sửa.
-- **Không bắt buộc gõ lệnh:** trong Claude Code, skill tự nạp ở 20/20 prompt về màn hình quản lý. Với cả 10 prompt về landing page, skill không nạp, đúng như mong muốn ([cách kiểm tra](docs/results.md#triggering-on-its-own)). Các agent khác chưa được đo. Hãy gọi tên skill để chắc chắn.
+- **Không bắt buộc gõ lệnh:** trong Claude Code và Codex, skill tự nạp ở 20/20 prompt về màn hình quản lý. Với cả 10 prompt về landing page, skill không nạp, đúng như mong muốn ([cách kiểm tra](docs/results.md#triggering-on-its-own)). Cursor và Copilot chưa được đo. Hãy gọi tên skill để chắc chắn.
+
+| Agent | Cài bằng | Tự nạp | Chạy audit | Ngày thử |
+|---|---|---|---|---|
+| Claude Code (Sonnet 5.5) | `npx skills add`, plugin | 20/20 quản lý, 0/10 landing | Có | 2026-11-05, 2026-12-10 |
+| Codex CLI 0.175 (gpt-6.1-sol) | `npx skills add`, plugin | 20/20 quản lý, 0/10 landing | Có. Trong sandbox Windows của Codex, trình duyệt thoát ở lần chạy đầu trong cả hai lần review; chạy lại thì được ở một lần | 2026-12-10 |
+| Cursor | Chưa thử | Chưa đo | Chưa thử | |
+| GitHub Copilot | Chưa thử | Chưa đo | Chưa thử | |
 
 ## Cách skill hoạt động
 

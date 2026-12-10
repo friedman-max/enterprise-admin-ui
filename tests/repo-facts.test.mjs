@@ -173,9 +173,22 @@ test('plugin manifests agree on name and version', () => {
   const claudePlugin = json('.claude-plugin/plugin.json');
   const claudeMarket = json('.claude-plugin/marketplace.json');
   const codexMarket = json('.agents/plugins/marketplace.json');
+  const codexRoot = posix.normalize(codexMarket.plugins[0].source.path).replace(/\/$/, '');
+  const codexPlugin = json(`${codexRoot}/.codex-plugin/plugin.json`);
   assert.equal(agentPlugin.version, facts.version, 'plugin.json version is the latest CHANGELOG release');
   assert.equal(claudePlugin.version, facts.version, '.claude-plugin/plugin.json version is the latest CHANGELOG release');
-  for (const name of [agentPlugin.name, claudePlugin.name, claudeMarket.plugins[0].name, codexMarket.plugins[0].name]) assert.equal(name, 'enterprise-admin-ui');
+  assert.equal(codexPlugin.version, facts.version, `${codexRoot}/.codex-plugin/plugin.json version is the latest CHANGELOG release`);
+  for (const name of [agentPlugin.name, claudePlugin.name, claudeMarket.plugins[0].name, codexMarket.plugins[0].name, codexPlugin.name]) assert.equal(name, 'enterprise-admin-ui');
+});
+
+// Codex installs only what is inside the plugin folder: the marketplace entry must name a subfolder (Codex lists no
+// plugin at "./"), and the manifest's skills path must reach SKILL.md inside it.
+test('the Codex plugin folder holds its manifest and the skill', () => {
+  const codexRoot = posix.normalize(json('.agents/plugins/marketplace.json').plugins[0].source.path).replace(/\/$/, '');
+  assert.notEqual(codexRoot, '.', 'the Codex marketplace entry names a subfolder, not the repository root');
+  const skills = posix.join(codexRoot, json(`${codexRoot}/.codex-plugin/plugin.json`).skills);
+  assert.ok(skills.startsWith(`${codexRoot}/`), `the Codex skills path ${skills} stays inside ${codexRoot}`);
+  assert.ok(existsSync(join(ROOT, skills, 'SKILL.md')), `${skills}/SKILL.md exists`);
 });
 
 // audit.js reports its VERSION in every result, so a result says which rule set ran. It names the release that ships

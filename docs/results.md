@@ -64,7 +64,16 @@ Each of those skills is built for different goals; the README's [comparison tabl
 
 Claude Code, Sonnet 5.5, 2026-11-05: without being named, the skill loaded for 20/20 management-screen prompts (10 EN, 10 VI) and for 0/10 landing-page prompts.
 
-**Not measured yet:** Cursor and Copilot, and whether the skill loads on its own outside Claude Code.
+**Codex CLI 0.175, gpt-6.1-sol (medium effort), 2026-12-10.** The skill was installed in the project with `npx skills add -a codex`, and Codex got the same 30 prompts.
+- **Loading on its own:** Codex read the skill's `SKILL.md` for 20/20 management-screen prompts, in its first or second command, and for 0/10 landing-page prompts.
+- **How the runs were set up:** a read-only sandbox. Each run stopped when Codex read the skill, or when it first tried to write a file. The tester's other Codex plugins stayed installed, among them Sites, which Codex chose for the landing pages.
+- **Building a screen:** with the skill named (`$enterprise-admin-ui`), Codex built an orders list and ran the audit. It fixed the two checks that failed, Export and Print, and reached 100.
+- **Reviewing a page:** asked to review an audit log page that scored 84, Codex listed its findings in the skill's Review format, fixed them and reached 100.
+- **The audit in Codex's sandbox:** in Codex's Windows sandbox, the audit's browser exited on the first try in both review runs. In one run a second try worked. In the other, Codex could not get approval to run it outside the sandbox.
+- **Installing as a plugin:** `codex plugin marketplace add vietIT2002/enterprise-admin-ui`, then `codex plugin add enterprise-admin-ui@enterprise-admin-ui`, installs the skill, and Codex lists it as `enterprise-admin-ui:enterprise-admin-ui`.
+- **The data:** the prompts, each run's result, the built page and Codex's replies are in the benchmark's [COMPAT.md](https://github.com/vietIT2002/enterprise-admin-ui-benchmark/blob/main/benchmark/runs/2026-12-10-codex-compat/COMPAT.md).
+
+**Not measured yet:** Cursor and GitHub Copilot.
 
 ## Earlier measurements, and why they look higher
 

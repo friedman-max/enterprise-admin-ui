@@ -141,11 +141,17 @@ gh skill install vietIT2002/enterprise-admin-ui enterprise-admin-ui
 
 Kiro: import from GitHub with the skill folder URL `https://github.com/vietIT2002/enterprise-admin-ui/tree/main/skills/enterprise-admin-ui`.
 
-Not yet tested end to end (the manifests follow the published formats):
+Codex plugin marketplace (tested with Codex CLI 0.175):
+
+```bash
+codex plugin marketplace add vietIT2002/enterprise-admin-ui
+codex plugin add enterprise-admin-ui@enterprise-admin-ui
+```
+
+Not yet tested end to end (the manifest follows the published format):
 
 ```bash
 agy plugin install https://github.com/vietIT2002/enterprise-admin-ui
-codex plugin marketplace add vietIT2002/enterprise-admin-ui
 ```
 
 </details>
@@ -187,7 +193,14 @@ Examples:
 - **Build a screen:** name the screen and its data. In a project with several screens, the skill first creates `DESIGN.md` from your answers or the code, and later screens follow it.
 - **The whole app:** ask it to apply the skill to the whole app, or to redesign it. It records the decisions in `DESIGN.md`, moves every screen to one pager, filter bar and page header, and replaces template-tell values in your own theme (dark sidebar, gradients, card shadows) while keeping your brand colour. The reply lists what it replaced.
 - **Review:** ask it to "review" or "audit". It lists findings as `path:line — rule — fix`, grouped by level (`data`, `states`, `a11y`, `layout`, `tells`), and changes code only when you ask for fixes.
-- **No command needed:** in Claude Code, the skill loaded on its own for 20/20 management-screen prompts. It stayed off, as intended, for all 10 landing-page prompts ([how this was tested](docs/results.md#triggering-on-its-own)). Other agents are not measured yet. Name the skill to be sure.
+- **No command needed:** in Claude Code and in Codex, the skill loaded on its own for 20/20 management-screen prompts. It stayed off, as intended, for all 10 landing-page prompts ([how this was tested](docs/results.md#triggering-on-its-own)). Cursor and Copilot are not measured yet. Name the skill to be sure.
+
+| Agent | Installs with | Loads on its own | Runs the audit | Tested |
+|---|---|---|---|---|
+| Claude Code (Sonnet 5.5) | `npx skills add`, plugin | 20/20 admin, 0/10 landing | Yes | 2026-11-05, 2026-12-10 |
+| Codex CLI 0.175 (gpt-6.1-sol) | `npx skills add`, plugin | 20/20 admin, 0/10 landing | Yes. In Codex's Windows sandbox the browser exited on the first run in both reviews; a second run worked in one | 2026-12-10 |
+| Cursor | Not tested | Not measured | Not tested | |
+| GitHub Copilot | Not tested | Not measured | Not tested | |
 
 ## How it works
 
