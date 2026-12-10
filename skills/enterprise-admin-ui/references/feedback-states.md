@@ -21,7 +21,8 @@ A data region is anything that loads data on its own: a table, a related list on
 | First use | The entity has no records at all | One sentence on what belongs here + the primary action | "No orders yet. Orders from every channel appear here." · `Create order` |
 | No results | Records exist, filters or search hide them | Say what was searched + `Clear filters`; no create button as the main action | "No orders match these filters." · `Clear filters` |
 | Loading | First request in flight | Skeleton in the final layout (see thresholds) | no text; `aria-busy` |
-| Error | Request failed | What failed + `Retry`; keep data that is still valid, dimmed | "Couldn't load orders. Check your connection and try again." · `Retry` |
+| Error | Request failed | What failed + `Retry`; keep data that is still valid, dimmed. On a record or document page, also a link back to the list | "Couldn't load orders. Check your connection and try again." · `Retry` |
+| Not found | A record or document page's record does not exist (deleted, or a wrong link) | Say so with its number + a link back to the list; no Retry, never the page template with blank fields | "Order SO-1043 does not exist. It may have been deleted." · `Back to orders` |
 | Partial failure | Some parts loaded, some did not | Show what loaded; mark the failed part in place with its own Retry | "Revenue couldn't be loaded." · `Retry` (other widgets stay) |
 | Degraded / offline | A dependency is down or the browser is offline | Keep navigation and cached data; one banner names the effect; hide figures you cannot compute instead of showing 0 [Primer] | "Showing data from 15:40. Live updates are paused." |
 | No permission | The role cannot see the region | Say why and who can grant access | "You don't have access to payroll. Ask an administrator for the HR role." |

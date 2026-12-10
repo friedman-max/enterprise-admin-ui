@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+- Printable documents: the status no longer sits only in the page header, which the print stylesheet hides. It is on the sheet beside the document number, and a Draft or Cancelled document prints a "DRAFT" or "CANCELLED" mark (`references/reports-print.md`, with the mark's CSS).
+- Record and document pages: an error state links back to the list, and a record that does not exist gets its own not-found state instead of a blank template (`references/feedback-states.md`, `references/navigation-layout.md`).
+
+### Changed
+- Printable documents: totals and line columns fit the document type (quantity, packages and gross weight on a delivery note, not only tax and amount due), and a document signed on paper ends with one signature box per party with the role, signature space, printed name and date.
+
 ### Docs
 - The GitHub Action example in `docs/audit.md` pins `@v0.7.0` instead of `@main`.
 

@@ -53,31 +53,44 @@ Baseline without this skill:
 
 ## Printable documents
 
-Baseline without this skill: there was no print stylesheet, so the sidebar and buttons printed and rows were cut across pages; the tax code was missing; light grey labels disappeared on a black-and-white printer.
+Baseline without this skill: there was no print stylesheet, so the sidebar and buttons printed and rows were cut across pages; the tax code was missing; light grey labels disappeared on a black-and-white printer. With version 0.7.0 of this skill, the status sat in the page header, which print hides, so a draft printed like a valid document; signature boxes had no line for the printed name or the date; and a document that failed to load had no way back to the list.
 
 1. **On screen:**
    - The document sits on the page as a sheet (`max-w-[210mm]`, white, 1px border), under a page header.
-   - The page header holds the breadcrumb, the status badge with text (Draft, Issued, Paid, Overdue) and the actions. The one primary action fits the status: "Send invoice" for Issued, "Record payment" for Overdue. Print and Download PDF are secondary.
+   - The page header holds the breadcrumb and the actions. The one primary action fits the status: "Send invoice" for Issued, "Record payment" for Overdue. Print and Download PDF are secondary.
+   - Print hides the page header, so everything the paper needs is on the sheet, the status included.
 2. **Parties:** seller and buyer blocks, each with the legal name, address and tax code (MST), and the buyer's contact person when known.
-3. **Identity:** the document number ("HĐ-2026-0187"), the issue date and the due date, top right, as label/value pairs.
+3. **Identity and status:**
+   - Top right of the sheet: the document number ("HĐ-2026-0187") with the status in words beside it (Draft, Issued, Paid, Overdue, Cancelled), then the issue date and the dates the type needs (the due date of an invoice, the delivery date of a delivery note), as label/value pairs.
+   - A Draft or Cancelled document carries a large "DRAFT" or "CANCELLED" mark across the sheet, on screen and on paper, so it cannot pass as a valid document (code below).
 4. **Lines:**
-   - A real `<table>` with `<th scope="col">` headers: No., Description, Qty, Unit price, Tax rate, Amount.
-   - Numbers right-aligned in `tabular-nums`, and the currency in the header or the totals.
-5. **Totals:**
-   - Subtotal, then tax per rate ("VAT 8%", "VAT 10%"), the total, the amount paid and the amount due.
-   - Compute them from the lines with the same rounding; the total equals subtotal plus tax.
-   - Where the locale expects it, also write the total in words ("Bằng chữ: …").
-6. **Payment:** the bank, account number and payment reference, plus the terms ("Due within 30 days").
-7. **Print:**
+   - A real `<table>` with `<th scope="col">` headers. The columns fit the type: an invoice has No., Description, Qty, Unit price, Tax rate, Amount; a delivery note or goods receipt has quantities instead of prices (ordered and delivered, or expected and received).
+   - Numbers right-aligned in `tabular-nums`, and the currency or unit in the header or the totals.
+5. **Totals fit the document type:**
+   - Invoice: subtotal, then tax per rate ("VAT 8%", "VAT 10%"), the total, the amount paid and the amount due. Where the locale expects it, also write the total in words ("Bằng chữ: …").
+   - Delivery note or goods receipt: the total quantity, the number of packages and the gross weight with its unit ("Gross weight: 182.5 kg").
+   - Compute every total from the lines with the same rounding; a total equals the sum of what is shown.
+6. **Payment** (invoices): the bank, account number and payment reference, plus the terms ("Due within 30 days").
+7. **Signatures:**
+   - A document signed on paper (delivery note, goods receipt, handover record) ends with one box per party, side by side.
+   - Each box has the role ("Issued by · Warehouse keeper"), a signature space at least 20 mm high, a line for the printed name and a line for the date ("Ký, ghi rõ họ tên").
+   - A document that hands over goods also has a remarks line where the receiver notes their condition.
+   - The block never splits across pages.
+8. **States:**
+   - While the document loads, show a skeleton of the sheet.
+   - If it fails, show what failed, Retry and a link back to the list ("Back to invoices").
+   - If it does not exist, say so with its number ("Invoice HĐ-2026-0187 does not exist") and the same link.
+   - Never show an empty sheet with blank fields.
+9. **Print:**
    - A4 with `@page` margins.
    - The shell, actions and toasts are hidden.
    - Rows never split across pages, and the table header repeats on every page.
    - Each page has a footer with the document number and "Page 1 of 2" where the browser supports it.
-8. **Black and white:**
-   - Text is at least `#475569` on white.
-   - Status is printed as text.
-   - Borders are 1px `#94a3b8` or darker, because lighter lines vanish on office printers.
-9. **Structure:** one `<h1>` with the document type and number, `<h2>` for the parties and totals blocks, and table headers as `<th>`.
+10. **Black and white:**
+    - Text is at least `#475569` on white.
+    - The status and the Draft or Cancelled mark are printed as text.
+    - Borders are 1px `#94a3b8` or darker, because lighter lines vanish on office printers.
+11. **Structure:** one `<h1>` with the document type and number, `<h2>` for the parties, totals and signatures blocks, and table headers as `<th>`.
 
 ## Code: print stylesheet
 
@@ -90,11 +103,27 @@ Baseline without this skill: there was no print stylesheet, so the sidebar and b
   table { border-collapse: collapse; width: 100%; }
   thead { display: table-header-group; }   /* repeat the header row on every page */
   tfoot { display: table-row-group; }      /* totals once, after the last row */
-  tr, .totals, .parties { break-inside: avoid; }
+  tr, .totals, .parties, .signatures { break-inside: avoid; }
   h1, h2 { break-after: avoid; }
   a { color: inherit; text-decoration: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* The DRAFT or CANCELLED mark: in the sheet, not in the page header, so it prints */
+.sheet { position: relative; }
+.sheet-mark {
+  position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+  font-size: 96px; font-weight: 700; letter-spacing: 0.1em; color: rgb(100 116 139 / 0.3);
+  transform: rotate(-30deg);
+}
+```
+
+```html
+<article class="sheet">
+  <div class="sheet-mark" aria-hidden="true">DRAFT</div>
+  <h1>Invoice HĐ-2026-0187 <span class="status">Draft</span></h1>
+  …
+</article>
 ```
 
 Test it in the browser's print preview with a long document (40+ lines) before calling it done. In React, wrap the page actions in `<div className="page-actions print:hidden">`; Tailwind's `print:` variant does the same as the class list above.
@@ -107,4 +136,7 @@ Test it in the browser's print preview with a long document (40+ lines) before c
 - [ ] Totals and subtotals equal the sum of what is shown
 - [ ] Export downloads the filtered view; print hides the shell and keeps title, period and totals
 - [ ] Documents print on A4 without split rows, with the header row repeated and legible in black and white
-- [ ] Seller and buyer show name, address and tax code; totals show tax per rate and the amount due
+- [ ] The status is on the sheet beside the document number, and a Draft or Cancelled document prints a "DRAFT" or "CANCELLED" mark
+- [ ] Seller and buyer show name, address and tax code; totals fit the type (tax per rate and the amount due on an invoice; quantity, packages and gross weight on a delivery note)
+- [ ] A document signed on paper has one box per party with the role, signature space, printed name and date
+- [ ] A document that fails to load shows Retry and a link back to the list; one that does not exist says so, never a blank sheet

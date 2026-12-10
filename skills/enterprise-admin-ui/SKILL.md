@@ -110,10 +110,10 @@ These are the parts most often left out. Build them even for a quick draft:
    - period presets come first in the filters;
    - every comparison names its base ("+12.4% vs Sep 2026") and a missing base shows "—";
    - a totals row equals the sum of what is shown.
-2. **Document** (invoice, payslip, quotation):
-   - an A4 sheet on screen, with status and actions in the page header;
+2. **Document** (invoice, payslip, delivery note):
+   - an A4 sheet on screen with the actions in the page header, and the status in words beside the number on the sheet, so it prints; Draft and Cancelled print a "DRAFT" or "CANCELLED" mark;
    - a print stylesheet that hides the shell, repeats the table header and never splits rows;
-   - legible in black and white.
+   - totals and signature boxes (role, signature, printed name, date) that fit the document type, legible in black and white.
 
 ### Calendar, board and tree
 - **Calendar** (`references/calendars.md`):
@@ -144,7 +144,7 @@ Design every state of every data region:
 | First use | One sentence on what belongs here + the primary action |
 | No results | "No X match …" + Clear filters (different from first use) |
 | Loading | Skeleton rows or blocks in the final layout; a spinner only inside a button or a small card |
-| Error | What failed + Retry, keeping data that is still valid |
+| Error | What failed + Retry, keeping data that is still valid; on a record or document page also a link back to the list, and "X does not exist" with that link when the record is gone |
 | Long job (>10 s) | Progress with counts ("Importing 340 of 1.200"), continues in the background, ends with a summary |
 | Partial failure | "48 updated, 2 failed" + the failed items |
 
