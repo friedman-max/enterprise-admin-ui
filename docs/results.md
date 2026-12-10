@@ -26,9 +26,19 @@ On the same 12 screens (Claude Sonnet 5.5, skill v0.7.0, three page sets):
 
 With v0.5.8, by theme: empty, loading and error states 12% → 59%; search, filters and counts 16% → 54%; a confirmation before deleting 25% → 63%.
 
+**Printed documents (v0.7.1).** In v0.7.0 the delivery note was the one screen of twelve where pages with the skill scored lower: 30% against 41% without it. The skill placed the status in the page header, which its print stylesheet hides. Signature boxes had no line for the printed name or the date, and a note that failed to load offered no way back. Version 0.7.1 fixes these.
+
+An agent that never read the skill then wrote three new document screens: a goods receipt note, an asset handover record and a purchase order. They were measured the same way: Claude Sonnet 5.5, three pages per screen and side, blind review.
+- **The three new screens:** 23% → **49%**. UI behaviour items went from 33% to 82%, domain content from 14% to 19%.
+- **Status on paper:** a printed DRAFT or CANCELLED mark appeared on 0 of 6 pages without the skill and on 6 of 6 with it.
+- **Not-found and error states with a way back to the list:** 0 of 6 → 6 of 6.
+- **Signature blocks** that reviewers accepted stayed at 1 of 6. Reviewers wanted the printed name filled in when the person is known.
+- **The delivery note:** 59% with v0.7.1.
+- **The payslip:** 59%, against 67% with v0.7.0. That is two items of 27, within the spread between page sets.
+
 ## The benchmark data
 
-Every page, screenshot, audit and review, with the briefs, prompts and tools, is in [enterprise-admin-ui-benchmark](https://github.com/vietIT2002/enterprise-admin-ui-benchmark), and the [gallery](https://vietit2002.github.io/enterprise-admin-ui-benchmark/) shows the pages side by side. The suite behind the numbers above is [V070](https://github.com/vietIT2002/enterprise-admin-ui-benchmark/blob/main/benchmark/runs/2026-12-10-v070-claude-green/V070.md). The v0.5.8 suites are [HELDOUT3](https://github.com/vietIT2002/enterprise-admin-ui-benchmark/blob/main/benchmark/runs/2026-11-06-heldout3-claude-green/HELDOUT3.md) and [HELDOUT4](https://github.com/vietIT2002/enterprise-admin-ui-benchmark/blob/main/benchmark/runs/2026-11-06-heldout4-new-claude-green/HELDOUT4.md).
+Every page, screenshot, audit and review, with the briefs, prompts and tools, is in [enterprise-admin-ui-benchmark](https://github.com/vietIT2002/enterprise-admin-ui-benchmark), and the [gallery](https://vietit2002.github.io/enterprise-admin-ui-benchmark/) shows the pages side by side. The suite behind the numbers above is [V070](https://github.com/vietIT2002/enterprise-admin-ui-benchmark/blob/main/benchmark/runs/2026-12-10-v070-claude-green/V070.md), and the printed documents run is [V071](https://github.com/vietIT2002/enterprise-admin-ui-benchmark/blob/main/benchmark/runs/2026-12-10-v071-docs-claude-green/V071.md). The v0.5.8 suites are [HELDOUT3](https://github.com/vietIT2002/enterprise-admin-ui-benchmark/blob/main/benchmark/runs/2026-11-06-heldout3-claude-green/HELDOUT3.md) and [HELDOUT4](https://github.com/vietIT2002/enterprise-admin-ui-benchmark/blob/main/benchmark/runs/2026-11-06-heldout4-new-claude-green/HELDOUT4.md).
 
 ## Consistency across pages
 
