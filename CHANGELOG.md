@@ -5,6 +5,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Docs
+- `references/data-formatting.md` has an en-GB profile beside the vi-VN one: numbers, GBP, dates and times in `Europe/London`, relative time, phone and VAT numbers, sorting and accent-insensitive search. Thanks @Sjehd (#27).
 - The GitHub Action example in `docs/audit.md` pins `@v0.7.1`.
 
 ## [0.7.1] — 2026-12-10
