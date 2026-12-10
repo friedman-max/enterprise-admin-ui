@@ -200,7 +200,7 @@ The defaults for a British English project. The examples in this profile were ch
 | Numbers | Decimal point, thousands comma: `1,234.5` |
 | Money | GBP, 2 decimals, symbol before the amount: `£1,250.40` |
 | Percent and change | `3.6%`; `+3.6% vs yesterday` |
-| Compact (chart axes only) | `1.2k`, `1.5m`, `12bn` |
+| Compact (chart axes only) | `1.2k`, `1.5m`, `12bn` with CLDR 48 data; a Node.js build with CLDR 47 (Node 24.12) prints `1.2K`, `1.5M`, `12B`. Tests compare against the formatter's output |
 | Date | `15/06/2026` (dd/MM/yyyy) |
 | Date-time | `15/06/2026 15:30` (24-hour, `Europe/London`); combined `Intl` output: `15/06/2026, 15:30` |
 | Time zone | `Europe/London`; `GMT` in winter and `BST` in summer when `timeZoneName: 'short'` is used |
