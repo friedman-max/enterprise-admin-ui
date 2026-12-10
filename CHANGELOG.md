@@ -4,6 +4,23 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.7.1] — 2026-12-10
+
+Printed documents and record pages. In v0.7.0 the delivery note was the one screen of twelve where pages built with the skill scored lower than pages built without it (30% against 41%). Measured before release, on Claude Sonnet 5.5, blind review, three pages per screen and side:
+- **Three new document screens, written without the skill** (goods receipt note, asset handover record, purchase order): 23% → 49% of the acceptance checklist. Status with a printed DRAFT or CANCELLED mark went from 0 of 6 pages to 6 of 6, and the not-found and error states with a way back to the list from 0 of 6 to 6 of 6.
+- **The delivery note:** 30% → 59%. Pages built without the skill score 41%.
+- **The payslip:** 67% → 59%, two items of 27 lower, a change within the spread between page sets.
+
+The data is in the benchmark repository, and `docs/results.md` has the details.
+
+### Fixed
+- Printable documents: the status no longer sits only in the page header, which the print stylesheet hides. It is on the sheet beside the document number, and a Draft or Cancelled document prints a "DRAFT" or "CANCELLED" mark (`references/reports-print.md`, with the mark's CSS).
+- Record and document pages: an error state links back to the list, and a record that does not exist gets its own not-found state instead of a blank template (`references/feedback-states.md`, `references/navigation-layout.md`).
+
+### Changed
+- Printable documents: totals and line columns fit the document type (quantity, packages and gross weight on a delivery note, not only tax and amount due), and a document signed on paper ends with one signature box per party with the role, signature space, printed name and date.
+- `audit.js` reports `VERSION` 0.7.1. Its 25 rules are unchanged.
+
 ### Docs
 - The GitHub Action example in `docs/audit.md` pins `@v0.7.0` instead of `@main`.
 
@@ -280,6 +297,7 @@ The data is in the benchmark repository, and `docs/results.md` has the details.
 - `scripts/audit.js`, a dependency-free browser audit (17 rules, 0–100 score). Version 0.2.0 replaces the tracked-uppercase rule with `uppercase-text`.
 - Benchmark: 8 briefs plus 3 held-out briefs with acceptance checklists, and runs without and with the skill. Kept in the development repository, not published here.
 
+[0.7.1]: https://github.com/vietIT2002/enterprise-admin-ui/releases/tag/v0.7.1
 [0.7.0]: https://github.com/vietIT2002/enterprise-admin-ui/releases/tag/v0.7.0
 [0.6.0]: https://github.com/vietIT2002/enterprise-admin-ui/releases/tag/v0.6.0
 [0.5.10]: https://github.com/vietIT2002/enterprise-admin-ui/releases/tag/v0.5.10

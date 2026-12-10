@@ -83,7 +83,7 @@ Baseline without this skill: secondary actions outside an overflow menu, initial
 8. **Activity** shows who did what with absolute timestamps; see `permissions-audit.md`.
 9. **Contact values are links:** `<a href="mailto:…">` for email, `<a href="tel:+84903123456">0903 123 456</a>` for phone (the `href` in international form), websites with `target="_blank" rel="noopener"` (audit `contact-link`). The primary contact carries a "Primary" badge with text `[inferred]`.
 10. **Changes that need sign-off** (amendments, revisions, price changes) are a related list with these columns: number ("PL-03"), effective date, a one-line summary, status, and approved by with the date ("Lê Thu Hà · 12/10/2026"). A pending change shows "Pending approval" and who it is waiting for. The author is not the approver: show both when they differ `[inferred]`.
-11. A record the role cannot open shows the no-permission state; a deleted record shows "This order no longer exists" with a link back to the list.
+11. A record the role cannot open shows the no-permission state. A record that fails to load shows the error with Retry and a link back to the list; a deleted or unknown record shows "Order SO-1043 does not exist" with a link back to the list, never the page with blank fields (`feedback-states.md`).
 
 ## Settings navigation
 
