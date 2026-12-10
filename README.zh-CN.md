@@ -193,7 +193,14 @@ agy plugin install https://github.com/vietIT2002/enterprise-admin-ui
 - **构建界面：** 说明界面名称和它的数据。在有多个界面的项目中，技能会先根据你的回答或代码创建 `DESIGN.md`，之后的界面都遵循它。
 - **整个应用：** 让它把技能应用到整个应用，或重新设计整个应用。它把决策记录在 `DESIGN.md` 中，让每个界面改用同一个分页器、筛选栏和页头，并替换项目自身主题中的模板痕迹取值（深色侧边栏、渐变、卡片阴影），同时保留你的品牌色。回复会列出替换了哪些内容。
 - **审查：** 让它“review”或“audit”。它以 `path:line — rule — fix` 的形式列出问题并按级别分组（`data`、`states`、`a11y`、`layout`、`tells`），只有在你要求修复时才改代码。
-- **不必输入命令：** 在 Claude Code 中，技能在 20/20 个管理类界面提示词中自动加载；对全部 10 个落地页提示词，它都按预期没有加载（[测试方式](docs/results.md#triggering-on-its-own)）。其他 Agent 尚未测量。要确保加载，请写明技能名。
+- **不必输入命令：** 在 Claude Code 和 Codex 中，技能在 20/20 个管理类界面提示词中自动加载；对全部 10 个落地页提示词，它都按预期没有加载（[测试方式](docs/results.md#triggering-on-its-own)）。Cursor 和 Copilot 尚未测量。要确保加载，请写明技能名。
+
+| Agent | 安装方式 | 自动加载 | 运行审计 | 测试日期 |
+|---|---|---|---|---|
+| Claude Code (Sonnet 5.5) | `npx skills add`、插件 | 管理类 20/20，落地页 0/10 | 是 | 2026-11-05、2026-12-10 |
+| Codex CLI 0.175 (gpt-6.1-sol) | `npx skills add`、插件 | 管理类 20/20，落地页 0/10 | 是。在 Codex 的 Windows 沙箱中，两次审查的首次运行浏览器都退出了；其中一次再运行成功 | 2026-12-10 |
+| Cursor | 未测试 | 未测量 | 未测试 | |
+| GitHub Copilot | 未测试 | 未测量 | 未测试 | |
 
 ## 工作原理
 

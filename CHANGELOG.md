@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Docs
 - The GitHub Action example in `docs/audit.md` pins `@v0.7.1`.
+- The READMEs have a table of the agents the skill was tested on. Codex CLI 0.175 (gpt-6.1-sol) loaded the skill on its own for 20/20 management-screen prompts and 0/10 landing-page prompts, as Claude Code did. With the skill named, it built a list and reviewed a page, ran the audit and fixed what it reported. `docs/results.md` has the details, and Cursor and Copilot are still not measured.
 
 ## [0.7.1] — 2026-12-10
 
