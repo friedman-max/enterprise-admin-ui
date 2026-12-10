@@ -1,11 +1,14 @@
 {
   "name": "enterprise-admin-ui",
+  "interface": {
+    "displayName": "Enterprise Admin UI"
+  },
   "plugins": [
     {
       "name": "enterprise-admin-ui",
       "source": {
         "source": "local",
-        "path": "./"
+        "path": "./skills"
       },
       "policy": {
         "installation": "AVAILABLE",

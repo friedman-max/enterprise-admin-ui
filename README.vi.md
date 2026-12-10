@@ -141,11 +141,17 @@ gh skill install vietIT2002/enterprise-admin-ui enterprise-admin-ui
 
 Kiro: import từ GitHub bằng URL của thư mục skill `https://github.com/vietIT2002/enterprise-admin-ui/tree/main/skills/enterprise-admin-ui`.
 
-Chưa được kiểm thử trọn vẹn từ đầu đến cuối (các manifest được viết theo định dạng đã công bố):
+Plugin marketplace của Codex (đã kiểm thử với Codex CLI 0.175):
+
+```bash
+codex plugin marketplace add vietIT2002/enterprise-admin-ui
+codex plugin add enterprise-admin-ui@enterprise-admin-ui
+```
+
+Chưa được kiểm thử trọn vẹn từ đầu đến cuối (manifest được viết theo định dạng đã công bố):
 
 ```bash
 agy plugin install https://github.com/vietIT2002/enterprise-admin-ui
-codex plugin marketplace add vietIT2002/enterprise-admin-ui
 ```
 
 </details>

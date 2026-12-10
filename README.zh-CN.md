@@ -141,11 +141,17 @@ gh skill install vietIT2002/enterprise-admin-ui enterprise-admin-ui
 
 Kiro：从 GitHub 导入，填写技能文件夹的 URL `https://github.com/vietIT2002/enterprise-admin-ui/tree/main/skills/enterprise-admin-ui`。
 
+Codex 插件市场（已用 Codex CLI 0.175 测试）：
+
+```bash
+codex plugin marketplace add vietIT2002/enterprise-admin-ui
+codex plugin add enterprise-admin-ui@enterprise-admin-ui
+```
+
 以下方式尚未做过端到端测试（manifest 文件遵循已公布的格式）：
 
 ```bash
 agy plugin install https://github.com/vietIT2002/enterprise-admin-ui
-codex plugin marketplace add vietIT2002/enterprise-admin-ui
 ```
 
 </details>

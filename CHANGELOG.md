@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+- The Codex plugin marketplace listed no plugin. Codex installs a plugin from a subfolder of the marketplace and copies only that folder. The marketplace entry now points at `skills/`, and its manifest `skills/.codex-plugin/plugin.json` names the skill folder. `codex plugin marketplace add vietIT2002/enterprise-admin-ui`, then `codex plugin add enterprise-admin-ui@enterprise-admin-ui`, now installs the skill (tested with Codex CLI 0.175). A test checks the layout and the manifest's version.
+
 ## [0.7.1] — 2026-12-10
 
 Printed documents and record pages. In v0.7.0 the delivery note was the one screen of twelve where pages built with the skill scored lower than pages built without it (30% against 41%). Measured before release, on Claude Sonnet 5.5, blind review, three pages per screen and side:
